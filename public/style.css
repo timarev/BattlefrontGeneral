@@ -1,0 +1,982 @@
+/* Styling taken from the game (Battlefront src/style.css and its multiplayer
+   admin panel): the same palette, brass-framed rivet plates over the printed
+   battle map, cream card stock, stencil headings and steel buttons. */
+:root {
+  --m44-bg: #23251c;
+  --m44-border: #6e6448;
+  --m44-border-soft: rgba(110, 100, 72, 0.35);
+  --m44-gold: #b89c5e;
+  --m44-gold-dim: #7d6a40;
+  --m44-gold-glow: rgba(184, 156, 94, 0.35);
+  --m44-text: #e2d8bf;
+  --m44-text-dim: #a49a7e;
+  --m44-allies: #5e6e3c;
+  --m44-allies-border: #93a465;
+  --m44-axis: #6c7076;
+  --m44-axis-border: #a4a8aa;
+  --m44-red: #8a3a2a;
+  --m44-red-light: #c88a76;
+  --m44-ok: #a4b47c;
+  --m44-warn: #d4a06a;
+  --m44-paper: #e4dbc2;
+  --m44-paper-2: #d3c6a4;
+  --m44-ink: #2a2418;
+  --m44-ink-dim: #5a4c30;
+  --m44-plate: linear-gradient(180deg, #3e3e2e 0%, #2c2c21 100%);
+  --m44-plate-hover: linear-gradient(180deg, #4a4a38 0%, #353528 100%);
+  --m44-plate-on: linear-gradient(180deg, #5e5234 0%, #3e3623 100%);
+  --m44-radius: 3px;
+  --m44-font: Georgia, 'Times New Roman', serif;
+  --m44-stencil: 'Allerta Stencil', 'Stencil', 'Stencil Std', Impact,
+    'Arial Narrow', sans-serif;
+  --m44-mono: 'SF Mono', Menlo, Consolas, monospace;
+  --paper: linear-gradient(180deg, var(--m44-paper) 0%, var(--m44-paper-2) 100%);
+  /* Side colours as text on the dark plates */
+  --allies: #a9bb72;
+  --axis: #b8bcbf;
+  color-scheme: dark;
+}
+
+* {
+  box-sizing: border-box;
+}
+html {
+  background: var(--m44-bg);
+  min-height: 100%;
+}
+body {
+  margin: 0;
+  min-height: 100vh;
+  font-family: var(--m44-font);
+  color: var(--m44-text);
+  font-size: 14px;
+  line-height: 1.45;
+}
+[hidden] {
+  display: none !important;
+}
+a {
+  color: var(--m44-gold);
+}
+:focus-visible {
+  outline: 2px solid var(--m44-gold);
+  outline-offset: 1px;
+}
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+::-webkit-scrollbar-thumb {
+  background: var(--m44-border);
+  border-radius: 3px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: var(--m44-gold-dim);
+}
+
+/* The printed battle map of the game's menus, dimmed behind the plates */
+body::before {
+  content: '';
+  position: fixed;
+  inset: -2%;
+  z-index: -2;
+  background: url('backdrop.svg') center / cover no-repeat;
+}
+body::after {
+  content: '';
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+  background:
+    radial-gradient(ellipse at center, rgba(0, 0, 0, 0) 40%, rgba(0, 0, 0, 0.65) 100%),
+    rgba(24, 23, 15, 0.55);
+}
+
+code,
+pre,
+.mono {
+  font-family: var(--m44-mono);
+  font-size: 12px;
+}
+pre {
+  margin: 6px 0;
+  padding: 10px 12px;
+  overflow: auto;
+  white-space: pre;
+  color: var(--m44-paper);
+  background: #1b1a13;
+  border: 1px solid var(--m44-border);
+  border-radius: var(--m44-radius);
+  box-shadow: inset 0 1px 3px rgba(0, 0, 0, 0.6);
+}
+
+/* Brass-framed plate with corner rivets: the game's panels and menu plate */
+#side,
+main,
+.login {
+  --plate-accent: var(--m44-gold);
+  position: relative;
+  border: 2px solid var(--m44-gold-dim);
+  border-radius: 7px;
+  background:
+    radial-gradient(circle at 9px 9px, var(--plate-accent) 0 2px, transparent 2.5px),
+    radial-gradient(circle at calc(100% - 9px) 9px, var(--plate-accent) 0 2px, transparent 2.5px),
+    radial-gradient(circle at 9px calc(100% - 9px), var(--plate-accent) 0 2px, transparent 2.5px),
+    radial-gradient(circle at calc(100% - 9px) calc(100% - 9px), var(--plate-accent) 0 2px, transparent 2.5px),
+    linear-gradient(180deg, rgba(52, 51, 31, 0.97) 0%, rgba(36, 35, 26, 0.97) 100%);
+  box-shadow:
+    inset 0 0 0 3px #1b1a13,
+    inset 0 0 0 4px var(--plate-accent),
+    inset 0 1px 0 4px rgba(255, 240, 200, 0.06),
+    0 6px 24px rgba(0, 0, 0, 0.6);
+}
+
+/* ── Shell: sidebar plate and main plate ────────────────────────────── */
+#shell {
+  display: grid;
+  grid-template-columns: 244px minmax(0, 1fr);
+  gap: 8px;
+  padding: 8px;
+  min-height: 100vh;
+}
+#side {
+  position: sticky;
+  top: 8px;
+  height: calc(100vh - 16px);
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  padding: 18px 14px 14px;
+  overflow-y: auto;
+}
+.brand {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 2px 4px 14px;
+  text-decoration: none;
+}
+.brand .logo {
+  flex: none;
+  width: 40px;
+  height: 44px;
+  color: var(--m44-gold);
+  filter: drop-shadow(0 2px 0 rgba(0, 0, 0, 0.55))
+    drop-shadow(0 0 8px rgba(184, 156, 94, 0.22));
+}
+.brand b {
+  display: block;
+  font-family: var(--m44-stencil);
+  font-weight: normal;
+  letter-spacing: 2.5px;
+  color: var(--m44-gold);
+  font-size: 17px;
+  text-transform: uppercase;
+  text-shadow:
+    0 2px 0 rgba(0, 0, 0, 0.55),
+    0 0 18px rgba(184, 156, 94, 0.25);
+}
+.brand .badge {
+  padding: 1px 7px;
+  font-family: var(--m44-stencil);
+  font-size: 10px;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+  color: var(--m44-ink);
+  background: linear-gradient(180deg, #d2b878 0%, var(--m44-gold) 100%);
+  border: 0;
+  border-radius: var(--m44-radius);
+}
+#nav {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+.nav-item {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 8px 12px;
+  text-decoration: none;
+  font-family: var(--m44-stencil);
+  font-size: 13px;
+  letter-spacing: 1px;
+  text-transform: uppercase;
+  color: var(--m44-text-dim);
+  background: var(--m44-plate);
+  border: 1px solid var(--m44-border);
+  border-radius: var(--m44-radius);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.06),
+    0 1px 2px rgba(0, 0, 0, 0.4);
+  transition:
+    background 0.15s,
+    border-color 0.15s,
+    box-shadow 0.15s;
+}
+.nav-item:hover {
+  color: var(--m44-gold);
+  background: var(--m44-plate-hover);
+  border-color: var(--m44-gold);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.08),
+    0 0 8px var(--m44-gold-glow);
+}
+.nav-item.active {
+  color: var(--m44-gold);
+  background: var(--m44-plate-on);
+  border-color: var(--m44-gold);
+  box-shadow: inset 0 0 0 1px var(--m44-gold-dim);
+}
+.side-foot {
+  margin-top: auto;
+  padding-top: 12px;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+.side-foot .dim {
+  padding: 0 4px;
+  font-size: 11px;
+  font-style: italic;
+  color: var(--m44-text-dim);
+}
+
+main {
+  padding: 26px 28px 48px;
+  min-width: 0;
+}
+
+/* ── Headings: stencilled brass over a rule ─────────────────────────── */
+h1 {
+  margin: 0 0 20px;
+  padding-bottom: 14px;
+  font-family: var(--m44-stencil);
+  font-weight: normal;
+  font-size: 30px;
+  line-height: 1.15;
+  letter-spacing: 5px;
+  color: var(--m44-gold);
+  text-transform: uppercase;
+  text-shadow:
+    0 3px 0 rgba(0, 0, 0, 0.55),
+    0 0 24px rgba(184, 156, 94, 0.25);
+  border-bottom: 1px solid var(--m44-gold-dim);
+  box-shadow: 0 1px 0 rgba(0, 0, 0, 0.5);
+}
+.spread > h1 {
+  flex: 1;
+  min-width: 260px;
+}
+h2 {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin: 26px 0 12px;
+  font-family: var(--m44-stencil);
+  font-weight: normal;
+  font-size: 15px;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+  color: var(--m44-gold);
+}
+h2::after {
+  content: '';
+  flex: 1;
+  border-top: 1px solid var(--m44-gold-dim);
+  border-bottom: 1px solid rgba(0, 0, 0, 0.5);
+}
+.spread > h2 {
+  display: block;
+  margin: 0;
+}
+.spread > h2::after {
+  display: none;
+}
+h3 {
+  margin: 0 0 8px;
+  font-family: var(--m44-stencil);
+  font-weight: normal;
+  font-size: 14px;
+  letter-spacing: 1.5px;
+  text-transform: uppercase;
+  color: var(--m44-gold);
+}
+main > p.muted {
+  margin: -8px 0 18px;
+  font-style: italic;
+}
+
+/* ── Panels: the recessed plates of the game's admin forms ──────────── */
+.panel {
+  margin-bottom: 16px;
+  padding: 18px 20px;
+  background: rgba(20, 20, 14, 0.35);
+  border: 1px solid var(--m44-border);
+  border-radius: 4px;
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.04);
+}
+/* Card stock: the turn timeline and the diaries read like the game's cards */
+.paper {
+  color: var(--m44-ink);
+  background: var(--paper);
+  border: 1px solid var(--m44-border);
+  border-left: 5px solid var(--edge, var(--m44-gold-dim));
+  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.45);
+}
+.paper.allies-edge {
+  --edge: var(--m44-allies);
+}
+.paper.axis-edge {
+  --edge: var(--m44-axis);
+}
+.paper h2,
+.paper h3 {
+  color: var(--m44-ink);
+  text-shadow: none;
+}
+.paper h2::after {
+  border-top-color: rgba(90, 76, 48, 0.5);
+  border-bottom: 0;
+}
+.paper .muted,
+.paper .hint,
+.paper .kind,
+.paper details summary,
+.paper .events,
+.paper .empty {
+  color: var(--m44-ink-dim);
+}
+.paper .allies {
+  color: #3f5224;
+}
+.paper .axis {
+  color: #444a52;
+}
+.paper .bad {
+  color: var(--m44-red);
+}
+.paper .ok {
+  color: #3f5224;
+}
+.paper pre {
+  color: var(--m44-paper);
+}
+.grid2 {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 16px 24px;
+}
+
+/* ── Tables: dim stencil heads, rows lit in brass on hover ──────────── */
+.table-wrap {
+  overflow-x: auto;
+}
+table {
+  width: 100%;
+  border-collapse: collapse;
+}
+th,
+td {
+  text-align: left;
+  padding: 8px 10px;
+  border-bottom: 1px solid var(--m44-border-soft);
+  vertical-align: top;
+}
+th {
+  font-family: var(--m44-stencil);
+  font-weight: normal;
+  font-size: 11px;
+  letter-spacing: 1.5px;
+  text-transform: uppercase;
+  color: var(--m44-text-dim);
+  border-bottom-color: var(--m44-gold-dim);
+}
+th.allies,
+th.axis {
+  color: inherit;
+}
+th.allies {
+  color: var(--allies);
+}
+th.axis {
+  color: var(--axis);
+}
+tr.click {
+  cursor: pointer;
+}
+tr.click:hover td {
+  background: rgba(184, 156, 94, 0.1);
+}
+tr.click:hover td:first-child {
+  box-shadow: inset 3px 0 0 var(--m44-gold);
+}
+
+/* ── Forms: labels in stencil, fields printed on cream card stock ───── */
+form.stack {
+  display: grid;
+  gap: 16px;
+}
+.fields {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+  gap: 16px 22px;
+}
+label {
+  display: grid;
+  align-content: start;
+  gap: 6px;
+  font-family: var(--m44-stencil);
+  font-size: 11px;
+  letter-spacing: 1.5px;
+  text-transform: uppercase;
+  color: var(--m44-text-dim);
+}
+label > span.allies,
+label > span.axis {
+  font-size: 12px;
+}
+label.check {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  cursor: pointer;
+  font-family: var(--m44-font);
+  font-size: 14px;
+  letter-spacing: 0;
+  text-transform: none;
+  color: var(--m44-text);
+}
+input,
+textarea {
+  width: 100%;
+  min-height: 32px;
+  padding: 6px 10px;
+  font-family: var(--m44-font);
+  font-size: 14px;
+  letter-spacing: 0;
+  text-transform: none;
+  color: var(--m44-ink);
+  background: var(--paper);
+  border: 1px solid #8a7a52;
+  border-radius: var(--m44-radius);
+  box-shadow: inset 0 1px 2px rgba(0, 0, 0, 0.2);
+  outline: 0;
+}
+textarea {
+  min-height: 80px;
+  resize: vertical;
+  line-height: 1.35;
+}
+textarea.mono {
+  font-family: var(--m44-mono);
+  font-size: 12px;
+}
+input::placeholder,
+textarea::placeholder {
+  font-style: italic;
+  color: #8a7a5a;
+}
+input:focus,
+textarea:focus {
+  border-color: var(--m44-gold);
+  box-shadow:
+    0 0 0 2px var(--m44-gold-glow),
+    inset 0 1px 2px rgba(0, 0, 0, 0.2);
+}
+input[type='checkbox'] {
+  width: 16px;
+  min-height: 0;
+  height: 16px;
+  flex: none;
+  padding: 0;
+  cursor: pointer;
+  accent-color: var(--m44-gold-dim);
+  box-shadow: none;
+}
+select {
+  width: 100%;
+  height: 32px;
+  padding: 0 10px;
+  font-family: var(--m44-font);
+  font-size: 13px;
+  letter-spacing: 0;
+  text-transform: none;
+  color: var(--m44-text);
+  background: rgba(0, 0, 0, 0.3);
+  border: 1px solid var(--m44-border);
+  border-radius: var(--m44-radius);
+  outline: 0;
+}
+select:focus {
+  border-color: var(--m44-gold);
+  box-shadow: 0 0 0 2px var(--m44-gold-glow);
+}
+select option {
+  background: #26251c;
+}
+.hint {
+  display: block;
+  font-family: var(--m44-font);
+  font-size: 12px;
+  font-style: italic;
+  letter-spacing: 0;
+  text-transform: none;
+  color: var(--m44-text-dim);
+}
+
+/* ── Buttons: painted steel plates, brass when primary ──────────────── */
+button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 7px;
+  height: 32px;
+  padding: 0 16px;
+  cursor: pointer;
+  font-family: var(--m44-font);
+  font-weight: bold;
+  font-size: 12px;
+  letter-spacing: 1px;
+  text-transform: uppercase;
+  color: var(--m44-gold);
+  background: var(--m44-plate-on);
+  border: 1px solid var(--m44-gold);
+  border-radius: var(--m44-radius);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.06),
+    0 1px 2px rgba(0, 0, 0, 0.4);
+  transition:
+    background 0.15s,
+    border-color 0.15s,
+    box-shadow 0.15s;
+}
+button:hover {
+  background: var(--m44-plate-hover);
+  border-color: var(--m44-gold);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.08),
+    0 0 8px var(--m44-gold-glow);
+}
+button.secondary {
+  color: var(--m44-text);
+  background: var(--m44-plate);
+  border-color: var(--m44-border);
+}
+button.secondary:hover {
+  border-color: var(--m44-gold);
+}
+button.danger {
+  color: var(--m44-text);
+  background: var(--m44-plate);
+  border-color: var(--m44-border);
+}
+button.danger:hover {
+  border-color: var(--m44-red-light);
+  color: var(--m44-red-light);
+  box-shadow: 0 0 8px rgba(200, 138, 118, 0.3);
+}
+button.link {
+  height: auto;
+  padding: 0;
+  justify-self: start;
+  font-weight: normal;
+  font-size: 12px;
+  letter-spacing: 0;
+  text-transform: none;
+  font-style: italic;
+  color: var(--m44-gold);
+  background: none;
+  border: none;
+  box-shadow: none;
+  text-decoration: underline;
+}
+button:disabled {
+  opacity: 0.5;
+  cursor: default;
+}
+.row {
+  display: flex;
+  gap: 8px;
+  align-items: center;
+  flex-wrap: wrap;
+}
+.spread {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+.spread > .row {
+  margin-bottom: 20px;
+}
+
+/* ── Status stamps: the game's result tags ──────────────────────────── */
+.badge {
+  display: inline-block;
+  vertical-align: middle;
+  padding: 1px 8px;
+  font-family: var(--m44-stencil);
+  font-size: 11px;
+  font-style: normal;
+  letter-spacing: 1px;
+  line-height: 1.6;
+  text-transform: uppercase;
+  text-shadow: none;
+  white-space: nowrap;
+  color: var(--m44-text);
+  border: 1px solid var(--m44-border);
+  border-radius: var(--m44-radius);
+}
+h1 .badge {
+  font-size: 12px;
+  letter-spacing: 1.5px;
+}
+.st-pending,
+.st-joining,
+.st-waiting {
+  background: var(--m44-allies);
+  border-color: var(--m44-allies-border);
+}
+.st-running {
+  color: var(--m44-ink);
+  background: linear-gradient(180deg, #d2b878 0%, var(--m44-gold) 100%);
+  border-color: var(--m44-gold-dim);
+}
+.st-finished {
+  color: var(--m44-text-dim);
+  background: transparent;
+  font-style: italic;
+}
+.st-stopped {
+  color: var(--m44-text-dim);
+  background: var(--m44-plate);
+}
+.st-error,
+.st-aborted {
+  background: var(--m44-red);
+  border-color: #a8523f;
+}
+.allies {
+  color: var(--allies);
+}
+.axis {
+  color: var(--axis);
+}
+.ok {
+  color: var(--m44-ok);
+}
+.bad {
+  color: var(--m44-red-light);
+}
+.muted {
+  color: var(--m44-text-dim);
+}
+.panel.bad {
+  color: var(--m44-warn);
+  background: rgba(212, 160, 106, 0.08);
+  border-color: rgba(212, 160, 106, 0.35);
+}
+
+/* ── Match summary ──────────────────────────────────────────────────── */
+.stats {
+  display: flex;
+  gap: 28px;
+  flex-wrap: wrap;
+}
+.stat b {
+  display: block;
+  font-family: var(--m44-stencil);
+  font-weight: normal;
+  font-size: 24px;
+  letter-spacing: 1px;
+  color: var(--m44-gold);
+  text-shadow: 0 2px 0 rgba(0, 0, 0, 0.55);
+}
+.stat span {
+  font-family: var(--m44-stencil);
+  font-size: 10px;
+  letter-spacing: 1.5px;
+  text-transform: uppercase;
+  color: var(--m44-text-dim);
+}
+
+/* Joined tabs, as in the game's toolbars */
+.tabs {
+  display: inline-flex;
+  margin-bottom: 18px;
+  border: 1px solid var(--m44-border);
+  border-radius: var(--m44-radius);
+  overflow: hidden;
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.06),
+    0 1px 2px rgba(0, 0, 0, 0.4);
+}
+.tabs button {
+  height: 30px;
+  padding: 0 16px;
+  border: none;
+  border-radius: 0;
+  font-family: var(--m44-stencil);
+  font-weight: normal;
+  font-size: 12px;
+  color: var(--m44-text-dim);
+  background: var(--m44-plate);
+  box-shadow: none;
+}
+.tabs button + button {
+  border-left: 1px solid var(--m44-border);
+}
+.tabs button:hover {
+  color: var(--m44-gold);
+  background: var(--m44-plate-hover);
+  box-shadow: none;
+}
+.tabs button.active {
+  color: var(--m44-gold);
+  background: var(--m44-plate-on);
+  box-shadow: inset 0 -2px 0 var(--m44-gold);
+}
+
+/* ── Replay ─────────────────────────────────────────────────────────── */
+.replay {
+  display: grid;
+  grid-template-columns: 230px minmax(0, 1fr);
+  gap: 18px;
+}
+.turnlist {
+  max-height: 75vh;
+  overflow: auto;
+  padding: 3px;
+  background: rgba(20, 20, 14, 0.35);
+  border: 1px solid var(--m44-border);
+  border-radius: 4px;
+}
+.turnlist button {
+  display: block;
+  width: 100%;
+  height: auto;
+  padding: 6px 10px;
+  text-align: left;
+  font-weight: normal;
+  font-size: 13px;
+  letter-spacing: 0;
+  text-transform: none;
+  color: var(--m44-text);
+  background: none;
+  border: none;
+  border-radius: 2px;
+  box-shadow: none;
+}
+.turnlist button + button {
+  border-top: 1px dashed var(--m44-border-soft);
+}
+.turnlist button:hover {
+  background: rgba(184, 156, 94, 0.12);
+  box-shadow: none;
+}
+.turnlist button.active {
+  color: var(--m44-gold);
+  background: var(--m44-plate-on);
+  box-shadow: inset 3px 0 0 var(--m44-gold);
+}
+#board {
+  margin: 10px 0 12px;
+}
+details summary {
+  cursor: pointer;
+  font-style: italic;
+  font-size: 13px;
+  color: var(--m44-text-dim);
+}
+details summary:hover {
+  color: var(--m44-gold);
+}
+
+/* Diary entries and actions: lines on the card, marked at the edge */
+.entry {
+  margin: 8px 0;
+  padding: 4px 0 4px 12px;
+  border-left: 3px solid rgba(90, 76, 48, 0.35);
+}
+.entry + .entry {
+  padding-top: 8px;
+}
+.entry .kind {
+  font-family: var(--m44-stencil);
+  font-size: 10px;
+  letter-spacing: 1.5px;
+  text-transform: uppercase;
+  color: var(--m44-text-dim);
+}
+.entry .text {
+  white-space: pre-wrap;
+}
+.entry.plan {
+  border-color: var(--m44-gold);
+}
+.entry.plan .text {
+  font-style: italic;
+}
+.entry.rationale,
+.entry.thought {
+  border-color: var(--m44-allies);
+}
+.entry.reflection {
+  border-color: var(--m44-warn);
+}
+.entry.autopilot {
+  border-color: var(--m44-red);
+}
+.entry.action {
+  border-color: var(--m44-ink-dim);
+}
+.entry.action.refused {
+  border-color: var(--m44-red);
+}
+.entry.action .mono {
+  font-size: 11px;
+}
+.events {
+  margin: 4px 0 0;
+  padding-left: 18px;
+  font-size: 13px;
+  color: var(--m44-text-dim);
+}
+.diaries {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 16px;
+}
+.diaries .panel h3 {
+  margin-top: 18px;
+  padding-bottom: 2px;
+  border-bottom: 1px dashed rgba(90, 76, 48, 0.4);
+}
+
+/* ── Sign-in: the menu plate ────────────────────────────────────────── */
+.login {
+  width: min(440px, 100%);
+  margin: 10vh auto;
+  padding: 32px 44px 34px;
+  text-align: center;
+}
+.login h1 {
+  font-size: 34px;
+  letter-spacing: 8px;
+  border: 0;
+  box-shadow: none;
+  padding: 0;
+  margin-bottom: 8px;
+}
+.login label {
+  text-align: left;
+}
+.login input {
+  text-align: center;
+  height: 36px;
+}
+body.signed-out #side {
+  display: none;
+}
+body.signed-out #shell {
+  grid-template-columns: 1fr;
+}
+body.signed-out main {
+  background: none;
+  border: 0;
+  box-shadow: none;
+}
+
+.empty {
+  padding: 28px;
+  text-align: center;
+  font-style: italic;
+  color: var(--m44-text-dim);
+  border: 1px dashed var(--m44-border-soft);
+  border-radius: 4px;
+}
+
+#toast {
+  position: fixed;
+  right: 24px;
+  bottom: 24px;
+  z-index: 50;
+  padding: 8px 16px;
+  max-width: 90vw;
+  font-weight: bold;
+  font-size: 13px;
+  color: var(--m44-ok);
+  background: #2c3320;
+  border: 1px solid rgba(164, 180, 124, 0.5);
+  border-radius: var(--m44-radius);
+  box-shadow: 0 6px 24px rgba(0, 0, 0, 0.6);
+  opacity: 0;
+  transition: opacity 0.2s;
+  pointer-events: none;
+}
+#toast.show {
+  opacity: 1;
+}
+#toast.error {
+  color: var(--m44-warn);
+  background: #3a2a20;
+  border-color: rgba(212, 160, 106, 0.5);
+}
+
+@media (max-width: 900px) {
+  #shell {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  #side {
+    position: relative;
+    top: 0;
+    height: auto;
+    flex-direction: row;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 8px;
+  }
+  .brand {
+    padding: 0 4px;
+  }
+  #nav {
+    flex-direction: row;
+    flex-wrap: wrap;
+  }
+  .side-foot {
+    margin: 0 0 0 auto;
+    padding: 0;
+  }
+  .side-foot .dim {
+    display: none;
+  }
+  main {
+    padding: 20px 16px 40px;
+  }
+  .grid2,
+  .diaries,
+  .replay {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .turnlist {
+    max-height: 200px;
+  }
+  h1 {
+    font-size: 24px;
+    letter-spacing: 3px;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  * {
+    transition: none !important;
+  }
+}
+.mono {
+  overflow-wrap: anywhere;
+}

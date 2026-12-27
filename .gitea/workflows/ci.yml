@@ -1,0 +1,26 @@
+name: CI
+
+on:
+  push:
+  pull_request:
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    # The runner's own image has no Node, which actions/checkout needs
+    container: node:24-bookworm
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Install
+        run: npm ci
+
+      - name: Type check
+        run: npm run typecheck
+
+      - name: Unit tests
+        # Node 24 runs the .ts tests directly (type stripping)
+        run: npm test
+
+      - name: Build
+        run: npm run build

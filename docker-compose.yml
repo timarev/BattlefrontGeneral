@@ -1,0 +1,49 @@
+# Battlefront General: `docker compose up -d --build`
+#   admin panel  http://localhost:5300/admin
+#   PostgreSQL   localhost:5433 (the game's own PostgreSQL keeps 5432)
+#
+# The game (Battlefront, with its multiplayer/MCP server on port 5200) runs in
+# its own stack; this one reaches it through the host (host.docker.internal).
+services:
+  db:
+    image: postgres:17-alpine
+    environment:
+      POSTGRES_DB: battlefront_general
+      POSTGRES_USER: general
+      POSTGRES_PASSWORD: ${GENERAL_DB_PASSWORD:-general}
+    # Loopback only: the app reaches it inside the compose network
+    ports:
+      - '127.0.0.1:5433:5432'
+    volumes:
+      - general-db:/var/lib/postgresql/data
+    restart: unless-stopped
+    healthcheck:
+      test: ['CMD-SHELL', 'pg_isready -U general -d battlefront_general']
+      interval: 5s
+      timeout: 3s
+      retries: 10
+
+  general:
+    build: .
+    environment:
+      DATABASE_URL: postgres://general:${GENERAL_DB_PASSWORD:-general}@db:5432/battlefront_general
+      PORT: '5300'
+      # Empty: the app makes a random token and prints it in its log
+      ADMIN_TOKEN: ${GENERAL_ADMIN_TOKEN:-}
+      # The game's web server, which forwards /mp to the multiplayer server: the
+      # development stack publishes port 5200 on the host's loopback only
+      GAME_MCP_URL: ${GAME_MCP_URL:-http://host.docker.internal:5100/mp/mcp}
+      GAME_ADMIN_TOKEN: ${GAME_ADMIN_TOKEN:-}
+    # Lets the container reach the game and local model servers (Ollama, LM Studio) on the host
+    extra_hosts:
+      - 'host.docker.internal:host-gateway'
+    # Loopback by default; GENERAL_BIND=0.0.0.0 opens the panel to the network
+    ports:
+      - '${GENERAL_BIND:-127.0.0.1}:5300:5300'
+    depends_on:
+      db:
+        condition: service_healthy
+    restart: unless-stopped
+
+volumes:
+  general-db:

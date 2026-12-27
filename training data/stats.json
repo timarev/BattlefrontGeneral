@@ -1,0 +1,25 @@
+{
+  "builtAt": "2026-12-27T02:32:15.181Z",
+  "games": 12,
+  "seed": 1,
+  "keep": 0.3,
+  "recovery": 0.15,
+  "train": 1731,
+  "valid": 251,
+  "kinds": {
+    "play": 1410,
+    "recovery": 572
+  },
+  "tags": {
+    "no_fields": 910,
+    "needs_fields": 1072,
+    "renumbered": 876,
+    "fix_stale_number": 179,
+    "commissar": 99,
+    "fix_plan_without_call": 94,
+    "fix_wrong_value": 97,
+    "fix_no_call": 202
+  },
+  "refusedAndRetried": 3,
+  "approxTokens": 14582431
+}
